@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentin & Antonina Wedding Day</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Georgia, serif;
+  background:#f5f1ed;
+  color:#2f2f2f;
+  text-align:center;
+}
+
+.section{ padding:80px 20px; }
+
+.card{
+  background:#ffffff;
+  max-width:860px;
+  margin:auto;
+  padding:60px 30px;
+  border-radius:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.08);
+}
+
+h1{font-size:52px;margin-bottom:10px;}
+h2{font-weight:normal;color:#8a7f78;margin-bottom:20px;}
+p{line-height:1.7;}
+
+.palette{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-top:25px;
+}
+.palette span{
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  border:1px solid #e5e5e5;
+}
+
+button{
+  margin-top:18px;
+  background:#000;
+  color:#fff;
+  border:none;
+  padding:16px 34px;
+  border-radius:40px;
+  font-size:16px;
+}
+
+.route{
+  display:inline-block;
+  margin-top:20px;
+  padding:14px 26px;
+  background:#000;
+  color:#fff;
+  border-radius:30px;
+  text-decoration:none;
+}
+
+#countdown{
+  font-size:28px;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<section class="section">
+<div class="card">
+<h1>Valentin & Antonina</h1>
+<h2>Wedding Day · 21 листопада 2026</h2>
+
+<p>
+З великою радістю запрошуємо вас розділити з нами
+найщасливіший день нашого життя — день,
+коли ми скажемо одне одному «так».
+</p>
+
+<div id="countdown"></div>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>Таймінг святкового дня</h2>
+<p>
+14:00 — Welcome‑зона та фуршет<br>
+15:00 — Виїзна церемонія одруження<br>
+16:00 — Святковий банкет, музика, танці та незабутні емоції
+</p>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>Місце проведення</h2>
+<p>
+Святкування відбудеться у ресторані <b>Cellini</b>, м. Одеса.<br>
+Ми будемо дуже раді розділити цей день разом із вами 🤍
+</p>
+
+<a class="route" href="https://www.google.com/maps/dir/?api=1&destination=Restaurant+Cellini+Odesa" target="_blank">
+Побудувати маршрут у Google Maps
+</a>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>Dress Code</h2>
+<p>
+Просимо підтримати ніжну та елегантну кольорову гаму нашого свята:
+білий, чорний, коричневий, бежевий та молочний відтінки.
+</p>
+
+<div class="palette">
+<span style="background:#fff"></span>
+<span style="background:#000"></span>
+<span style="background:#6b4f3a"></span>
+<span style="background:#d9cbb3"></span>
+<span style="background:#f6f1e7"></span>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>Підтвердження присутності</h2>
+
+<p>
+Будь ласка, повідомте нас про вашу присутність
+та оберіть напій, щоб ми могли зробити свято максимально комфортним.
+</p>
+
+<form onsubmit="sendToTelegram(event)">
+<input id="name" type="text" placeholder="Ваше ім'я" required>
+
+<select id="attendance" required>
+<option value="">Чи будете присутні?</option>
+<option>Так, з радістю будемо</option>
+<option>На жаль, не зможемо бути</option>
+</select>
+
+<select id="alcohol">
+<option>Оберіть напій</option>
+<option>Вино</option>
+<option>Шампанське</option>
+<option>Віскі</option>
+<option>Ром</option>
+<option>Горілка</option>
+</select>
+
+<button type="submit">Надіслати відповідь</button>
+</form>
+
+</div>
+</section>
+
+<script>
+const weddingDate=new Date("2026-11-21T14:00:00").getTime();
+const el=document.getElementById("countdown");
+
+setInterval(()=>{
+const now=new Date().getTime();
+const diff=weddingDate-now;
+
+if(diff<=0){
+el.innerHTML="Сьогодні наше весілля 🤍";
+return;
+}
+
+const d=Math.floor(diff/(1000*60*60*24));
+const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const m=Math.floor((diff%(1000*60*60))/(1000*60));
+
+el.innerHTML="До свята залишилось: "+d+" днів "+h+" год "+m+" хв";
+},1000);
+
+function sendToTelegram(e){
+e.preventDefault();
+
+const name=document.getElementById("name").value;
+const attendance=document.getElementById("attendance").value;
+const alcohol=document.getElementById("alcohol").value;
+
+const text="Нова відповідь:%0AІм'я: "+name+"%0AПрисутність: "+attendance+"%0AНапій: "+alcohol;
+
+window.open("https://t.me/WeddingVandAbot?start="+text,"_blank");
+}
+</script>
+
+</body>
+</html>
